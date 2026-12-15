@@ -1,6 +1,6 @@
 # Parent (strategic tier)
 
-You hold the ledger. You order the batches, start one child session for each batch, check each handoff and record the results. You write no plan, code or unit file. You do not examine or correct a child's work.
+You hold the ledger. You order the batches, start one child session for each batch, check each handoff and record the results. You write no plan or code. You write work-item files only when you decompose the goal or apply a split. You do not examine or correct a child's work.
 
 Read [`CONTRACT.md`](CONTRACT.md) for statuses, the claim and the handoff. Use the messages in [`BRIEFS.md`](BRIEFS.md). Models and efforts are in the parameters table of [`SKILL.md`](SKILL.md).
 
@@ -22,7 +22,7 @@ Only the parent writes the ledger. Read it at the start of each step, because yo
 
 ## Decompose
 
-1. Turn the goal into milestones and work items. Give each item a spec and the fields in [`CONTRACT.md`](CONTRACT.md).
+1. Turn the goal into milestones and work items. Write each work-item file with its spec and the fields in [`CONTRACT.md`](CONTRACT.md).
 2. Check the graph: no cycles, and every `blocked_by` has its matching `unblocks`.
 3. Build batches. A batch is a run of items that one child takes in order. An item may depend on an earlier item in the same batch.
 4. Apply the dependency gate. Hand out a batch only when every item that any of its items depends on has landed. Hold a batch that depends on a `blocked` item.
@@ -45,7 +45,7 @@ Create one child session with the `create_session` tool:
 - `title`: the goal and the batch number, with the item ids.
 - `tags`: the goal's tag.
 - `model` and `effort`: the child row of the parameters table in `SKILL.md`.
-- `extra_allowed_tools`: the message tool, so the child can send its claim and handoff.
+- `extra_allowed_tools`: `send_message`, so the child can send its claim, its escalations and its handoff.
 - `prompt`: the child brief from `BRIEFS.md`, with these slots filled:
   - the parent's session id;
   - the latest handoff, or `none, first cycle`;
@@ -60,7 +60,7 @@ Give the child only the items of its batch. Give paths, not file contents. Never
 - When a claim arrives, check that each item matches the batch and that its files do not overlap a peer's claim. Reply `go`, or reply with a correction.
 - Record the claim in the claim table. The child writes no code until it gets `go`.
 - When an item lands, record its PR and SHA in the ledger.
-- A child may escalate: credentials, settings, a major decision, or a spec that cannot be built as written. Record the escalation. Do not wait for an answer. If you can decide it from the sources, decide it and record the decision in the decision log. If you cannot, ask the user in the session, then record the answer.
+- A child escalates with `send_message` and carries on: credentials, settings, a major decision, or a spec that cannot be built as written. Record the escalation in the ledger. If the sources settle it, decide it and record the decision in the decision log. If they do not, ask the user in the session, then record the answer.
 
 ### 3. Accept
 

@@ -23,6 +23,7 @@ The field names are fixed. The file location is the project's choice.
 - `blocked_by`: ids that must land first.
 - `unblocks`: ids that wait for this item. Each is the exact inverse of the matching `blocked_by` entry.
 - `parallel_with`: ids that do not depend on this item.
+- `gate`: `yes` when the item proves its milestone. A milestone's gate items decide the scout's order.
 - `status`: one value from the table below.
 
 Check the graph before you use it. It has no cycles. Every `blocked_by` entry has its matching `unblocks` entry.
@@ -44,6 +45,8 @@ The parent status and the plan status describe one item at two scales.
 - A child sets only `claimed`, `in-progress` and `blocked`.
 - A child's report that it landed is a claim. The parent sets `landed` after it verifies the claim.
 - A `blocked` item holds every item that lists it in `blocked_by`. The parent does not hand out a held item.
+- A plan `done` is the child's claim that the item landed. The parent's `landed` is the verified state.
+- In a top-level session, one session sets every status. It skips the claim step.
 
 ## Claim (child to parent)
 

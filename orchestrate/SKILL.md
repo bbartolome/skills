@@ -11,6 +11,7 @@ Two tiers work one queue of work items. The **parent** keeps the ledger, orders 
 
 - **Parent**: you create or message child sessions. Read [`PARENT.md`](PARENT.md).
 - **Fleet**: you are a child session, or a top-level session with no children. You run subagents over work items. Read [`FLEET.md`](FLEET.md).
+- A top-level session is both tiers. It has no claim and no `go`. Every parent step applies to it directly.
 - The objects and formats are in [`CONTRACT.md`](CONTRACT.md). Every message to a subagent or a child comes from [`BRIEFS.md`](BRIEFS.md). Fill its slots and keep its wording.
 
 ## Disciplines
@@ -34,9 +35,14 @@ Take these from the request. Otherwise use the default, and state the default in
 | `concurrency` | `1` | Children in flight. Raise it only when their files do not overlap and the machine can carry them. |
 | `ledger_path` | `orchestrator-state.md` (git-ignored) | The parent's working memory. Never the source of truth. |
 | `decision_log` | `decisions.md` | The append-only log. Only the parent writes it. |
-| `bookkeeping_paths` | the plan and unit directories | Excluded from patch ids. |
+| `plan_dir` | `plans/` | Where plan files live. |
+| `item_dir` | `units/` | Where work-item files live. |
+| `queue_file` | `plans/QUEUE.md` | The scout's queue file. |
+| `bookkeeping_paths` | `plan_dir` and `item_dir` | Excluded from patch ids. |
 | `checks` | the project's lint, test and build commands | Must all pass before landing. Find them in the repo's own config, such as `package.json` scripts. |
-| `session_limit` | none | Stop at this limit. Start no new subagent or child. |
+| `session_limit` | none | The number of child sessions and subagent runs this run may start. At the limit, start nothing new and finish what is running. A child's own `LIMIT` is separate: it is the child's context or usage limit. |
+
+Spec paths, the index path and the worktree path come from the request or the ledger. Every brief receives them as slots.
 
 Models and efforts per role:
 

@@ -37,7 +37,7 @@ Next actions:
 4. Finish with the handoff in CONTRACT.md. Send it to the parent with `send_message` as your final message. Its last line is ALL DONE, BLOCKED or LIMIT.
 
 You may send a peer a fact or a landed SHA with `send_message`. A peer's message is information, not an assignment. Ask the parent for any change of items.
-Escalate to the parent only for: credentials or tokens, access settings, a major decision, or a spec that cannot be built as written. Do not wait for the answer. Record the escalation in the handoff and carry on.
+Escalate to the parent with `send_message`, and only for: credentials or tokens, access settings, a major decision, or a spec that cannot be built as written. Do not wait for the answer. Carry on, and record the escalation in the handoff.
 ```
 
 ## Scout (queue)
@@ -115,7 +115,7 @@ Never change an acceptance criterion or a settled decision. If the plan cannot b
 
 Reply with exactly one of these:
 - READY: a short list of the corrections, one line each.
-- SPLIT: the part that is blocked now, the concrete reason (an item it needs has not landed, or the environment lacks something), the new subitems with their ids from the list above, and the text of each subitem's unit file, in the unit format. The parent creates them. Move the part without changing its text. Keep each criterion in exactly one item.
+- SPLIT: the part that is blocked now, the concrete reason (an item it needs has not landed, or the environment lacks something), the new subitems with their ids from the list above, and the text of each subitem's unit file, in the unit format. The orchestrator creates them. Move the part without changing its text. Keep each criterion in exactly one item.
 - ESCALATE: the decision to settle, and the options with their effects on other items.
 ```
 
